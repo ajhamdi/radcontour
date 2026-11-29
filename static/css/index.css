@@ -417,3 +417,7 @@ h1, h2, h3, h4, .title { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
 @media (max-width: 768px) {
   .v3d-tabgroup-lab { width: 100%; text-align: center; margin: 0; }
 }
+
+/* Related links */
+.related-links p { margin-bottom: 0.6rem; color: var(--muted, #555); }
+.related-links a { font-weight: 600; }
