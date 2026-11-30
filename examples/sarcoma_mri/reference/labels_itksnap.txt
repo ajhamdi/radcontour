@@ -1,0 +1,3 @@
+# ITK-SNAP Label Description File
+    0     0    0    0        0  0  0    "Clear Label"
+    1   230   25   75        1  1  1    "soft tissue lesion"

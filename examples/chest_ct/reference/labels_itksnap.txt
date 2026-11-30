@@ -1,0 +1,4 @@
+# ITK-SNAP Label Description File
+    0     0    0    0        0  0  0    "Clear Label"
+    1   230   25   75        1  1  1    "lung"
+    2    60  180   75        1  1  1    "trachea"

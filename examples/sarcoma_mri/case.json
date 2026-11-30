@@ -1,0 +1,11 @@
+{
+ "image": "image.nii.gz",
+ "modality": "MR",
+ "targets": [
+  {
+   "prompt": "soft tissue lesion",
+   "gt": "gt_soft_tissue_lesion.nii.gz"
+  }
+ ],
+ "sequence": "T1"
+}

@@ -1,0 +1,23 @@
+name: Bug report
+description: An error, a crash, or a file that does not load
+labels: [bug]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or code
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message (set RADCONTOUR_DEBUG=1 for the full traceback)
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: radcontour 1.0.0, Python 3.11, Windows 11; input = DICOM folder from <scanner / PACS>

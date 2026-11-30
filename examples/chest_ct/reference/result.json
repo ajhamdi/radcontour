@@ -1,0 +1,173 @@
+{
+ "radcontour": "1.0.0",
+ "scan": {
+  "source": "image.nii.gz",
+  "name": "chest_ct",
+  "modality": "CT",
+  "sequence": null,
+  "size_zyx": [
+   192,
+   280,
+   280
+  ],
+  "spacing_zyx_mm": [
+   2.0,
+   1.25,
+   1.25
+  ]
+ },
+ "model": "claude-sonnet-5-5",
+ "provider": "anthropic",
+ "config": {
+  "effort": null,
+  "contour_effort": "xhigh",
+  "n_views": 16,
+  "max_views": 48,
+  "size_frac": 0.5,
+  "view_long_side": 768,
+  "fine_mm": 8.0,
+  "fine_max": 24,
+  "fine_chunks": 3,
+  "fine_pad": 1.0,
+  "keyframe_mm": 8.0,
+  "kmin": 3,
+  "kmax": 16,
+  "kmax_track": 6,
+  "max_keyframes": 64,
+  "max_tracks": 40,
+  "kf_sub": 2,
+  "contour_chunk": 8,
+  "grow_rounds": 3,
+  "recrop": true,
+  "crop_frac": 0.3,
+  "crop_px": 1024,
+  "full_px": 448,
+  "snap": true,
+  "parallel_targets": 8
+ },
+ "calls": 0,
+ "replayed_calls": 31,
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "elapsed_s": 6.4,
+ "plans": {
+  "lung": {
+   "window": "lung",
+   "appearance": "Very low-attenuation, air-filled parenchyma (about -800 HU) with fine bright branching vessels, clearly darker than the mediastinum, chest wall and diaphragm.",
+   "location": "Fills the right and left hemithoraces on either side of the mediastinum, bounded by the chest wall, diaphragm and mediastinal pleura.",
+   "multiplicity": "multiple",
+   "shape": "solid",
+   "size_mm": 250.0,
+   "confounders": "Air in the trachea and main bronchi is equally dark but lies centrally within airway walls; extrapleural fat and the stomach gas bubble below the diaphragm are also dark but lie outside the pleura. Pulmonary vessels and hilar structures are bright and are not parenchyma, though they are usually included at the periphery."
+  },
+  "trachea": {
+   "window": "lung",
+   "appearance": "Round or oval air-filled lumen (about -1000 HU) with a thin soft-tissue wall, sharply contrasted against the adjacent mediastinal fat and vessels.",
+   "location": "Midline in the mediastinum, anterior to the esophagus and vertebral column, running down from the neck to the carina; at upper-mid chest level it lies just right of the aortic arch.",
+   "multiplicity": "single",
+   "shape": "tubular",
+   "size_mm": 20.0,
+   "confounders": "The esophagus lies directly behind it, is collapsed and soft-tissue density, and may contain small air pockets. The main bronchi below the carina are branches, not trachea. Lung parenchyma is less dark and contains vessels, and the tracheal lumen is a single central air-filled tube with a distinct wall."
+  }
+ },
+ "targets": {
+  "lung": {
+   "fine_slices": 49,
+   "fine_boxes": 66,
+   "found": true,
+   "extent": [
+    26.0,
+    157.0
+   ],
+   "parts": 4,
+   "snap": {
+    "band_mm": 8.0,
+    "separability": 10.689,
+    "applied": true
+   },
+   "voxels": 1765715,
+   "n_keyframes": 86,
+   "dice": 0.9691,
+   "hd95_mm": 24.11
+  },
+  "trachea": {
+   "fine_slices": 24,
+   "fine_boxes": 13,
+   "found": true,
+   "extent": [
+    118.5,
+    179.5
+   ],
+   "parts": 1,
+   "snap": {
+    "band_mm": 2.28,
+    "separability": 11.45,
+    "applied": true
+   },
+   "voxels": 20801,
+   "n_keyframes": 48,
+   "dice": 0.7638,
+   "hd95_mm": 85.37
+  }
+ },
+ "measurements": [
+  {
+   "target": "lung",
+   "found": true,
+   "voxels": 1765715,
+   "volume_ml": 5517.859,
+   "parts": 2,
+   "largest_part_ml": 2894.106,
+   "extent_left_right_mm": 266.2,
+   "extent_front_back_mm": 206.2,
+   "extent_head_foot_mm": 282.0,
+   "longest_axial_diameter_mm": 269.5,
+   "centroid_lps_mm": [
+    179.8,
+    186.2,
+    178.7
+   ],
+   "axial_slices": [
+    20,
+    160
+   ],
+   "intensity_unit": "HU",
+   "intensity_mean": -786.44,
+   "intensity_std": 202.93,
+   "intensity_min": -1024.0,
+   "intensity_max": 1174.0,
+   "dice": 0.9691,
+   "hd95_mm": 24.11
+  },
+  {
+   "target": "trachea",
+   "found": true,
+   "voxels": 20801,
+   "volume_ml": 65.003,
+   "parts": 1,
+   "largest_part_ml": 65.003,
+   "extent_left_right_mm": 47.5,
+   "extent_front_back_mm": 77.5,
+   "extent_head_foot_mm": 120.0,
+   "longest_axial_diameter_mm": 40.6,
+   "centroid_lps_mm": [
+    173.8,
+    170.7,
+    293.2
+   ],
+   "axial_slices": [
+    120,
+    179
+   ],
+   "intensity_unit": "HU",
+   "intensity_mean": -949.96,
+   "intensity_std": 71.94,
+   "intensity_min": -1024.0,
+   "intensity_max": -81.0,
+   "dice": 0.7638,
+   "hd95_mm": 85.37
+  }
+ ]
+}

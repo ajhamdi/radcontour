@@ -1,0 +1,13 @@
+{
+ "signature": "c1f33d94c685bcd77db4",
+ "model": "claude-sonnet-5-5",
+ "effort_used": null,
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 15606,
+  "output_tokens": 168
+ },
+ "seconds": 4.3,
+ "n_images": 18,
+ "reply": "{\"targets\": [{\"id\": \"T1\", \"detections\": [{\"view\": 7, \"box\": [318, 362, 440, 438]}, {\"view\": 8, \"box\": [285, 333, 492, 461]}, {\"view\": 9, \"box\": [296, 328, 490, 470]}, {\"view\": 10, \"box\": [352, 348, 474, 436]}, {\"view\": 17, \"box\": [270, 345, 600, 600]}, {\"view\": 18, \"box\": [335, 300, 468, 450]}]}]}"
+}

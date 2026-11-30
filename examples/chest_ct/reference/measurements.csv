@@ -1,0 +1,3 @@
+target,found,voxels,volume_ml,parts,largest_part_ml,extent_left_right_mm,extent_front_back_mm,extent_head_foot_mm,longest_axial_diameter_mm,centroid_lps_mm,axial_slices,intensity_unit,intensity_mean,intensity_std,intensity_min,intensity_max,dice,hd95_mm
+lung,True,1765715,5517.859,2,2894.106,266.2,206.2,282.0,269.5,179.8 186.2 178.7,20 160,HU,-786.44,202.93,-1024.0,1174.0,0.9691,24.11
+trachea,True,20801,65.003,1,65.003,47.5,77.5,120.0,40.6,173.8 170.7 293.2,120 179,HU,-949.96,71.94,-1024.0,-81.0,0.7638,85.37

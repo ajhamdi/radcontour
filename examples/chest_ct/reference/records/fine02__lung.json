@@ -1,0 +1,13 @@
+{
+ "signature": "27f5a8ced2234029f495",
+ "model": "claude-sonnet-5-5",
+ "effort_used": null,
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 1418,
+  "output_tokens": 182
+ },
+ "seconds": 2.5,
+ "n_images": 1,
+ "reply": "{\"detections\": []}"
+}

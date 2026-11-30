@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use RadContour, please cite it."
+title: "RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?"
+authors:
+  - family-names: Hamdi
+    given-names: Abdullah
+    affiliation: King Abdullah University of Science and Technology (KAUST)
+  - family-names: Hinojosa
+    given-names: Carlos
+    affiliation: King Abdullah University of Science and Technology (KAUST)
+repository-code: "https://github.com/ajhamdi/radcontour"
+url: "https://abdullahamdi.com/radcontour"
+license: MIT
+version: 1.0.0
+date-released: 2026-11-30
+keywords: [medical image segmentation, 3D segmentation, multimodal LLM, zero-shot, CT, MRI, PET]

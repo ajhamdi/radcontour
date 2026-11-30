@@ -1,0 +1,13 @@
+{
+ "signature": "e5c31bcb2342b4a0a7b2",
+ "model": "claude-sonnet-5-5",
+ "effort_used": "xhigh",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2037,
+  "output_tokens": 601
+ },
+ "seconds": 6.6,
+ "n_images": 2,
+ "reply": "{\"crops\":[{\"crop\":1,\"present\":true,\"loops\":[{\"role\":\"outer\",\"points\":[[170,315],[260,268],[400,222],[550,190],[700,160],[850,120],[950,95],[1015,90],[1020,200],[1005,300],[985,400],[900,425],[780,445],[650,475],[520,498],[400,480],[310,430],[230,370]]}]}]}"
+}

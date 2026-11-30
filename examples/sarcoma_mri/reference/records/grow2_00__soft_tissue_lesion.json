@@ -1,0 +1,13 @@
+{
+ "signature": "70c63181bd4fb61b7176",
+ "model": "claude-sonnet-5-5",
+ "effort_used": "xhigh",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2259,
+  "output_tokens": 767
+ },
+ "seconds": 6.9,
+ "n_images": 2,
+ "reply": "This is a best-estimate trace; the contrast in the crop is low and I'm not certain of the exact margins. The lesion appears as an intermediate-signal, lobulated region in the subcutaneous tissue, darker than the bright fat below it. It sits beneath the dark muscle and fascia at the top of the crop. I outlined that lobulated region as a single loop.\n\n```json\n{\"crops\": [{\"crop\": 1, \"present\": true, \"loops\": [{\"role\": \"outer\", \"points\": [[560,230],[650,185],[740,170],[810,200],[880,290],[960,380],[900,450],[800,500],[700,560],[620,620],[500,630],[400,590],[320,520],[220,480],[130,440],[120,360],[170,300],[260,270],[400,250],[500,240]]}]}]}\n```"
+}

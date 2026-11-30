@@ -1,0 +1,117 @@
+{
+ "radcontour": "1.0.0",
+ "scan": {
+  "source": "image.nii.gz",
+  "name": "sarcoma_mri",
+  "modality": "MR",
+  "sequence": "T1",
+  "size_zyx": [
+   27,
+   224,
+   224
+  ],
+  "spacing_zyx_mm": [
+   7.0,
+   0.8929,
+   0.8929
+  ]
+ },
+ "model": "claude-sonnet-5-5",
+ "provider": "anthropic",
+ "config": {
+  "effort": null,
+  "contour_effort": "xhigh",
+  "n_views": 16,
+  "max_views": 48,
+  "size_frac": 0.5,
+  "view_long_side": 768,
+  "fine_mm": 8.0,
+  "fine_max": 24,
+  "fine_chunks": 3,
+  "fine_pad": 1.0,
+  "keyframe_mm": 8.0,
+  "kmin": 3,
+  "kmax": 16,
+  "kmax_track": 6,
+  "max_keyframes": 64,
+  "max_tracks": 40,
+  "kf_sub": 2,
+  "contour_chunk": 8,
+  "grow_rounds": 3,
+  "recrop": true,
+  "crop_frac": 0.3,
+  "crop_px": 1024,
+  "full_px": 448,
+  "snap": true,
+  "parallel_targets": 8
+ },
+ "calls": 0,
+ "replayed_calls": 9,
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "elapsed_s": 0.8,
+ "plans": {
+  "soft tissue lesion": {
+   "window": "auto",
+   "appearance": "Well-circumscribed, lobulated oval mass that is homogeneously T1-hypointense to intermediate, darker than the surrounding bright subcutaneous fat and similar to or slightly lower than muscle, with smooth margins.",
+   "location": "In the posterior subcutaneous tissue of the lumbar back, lateral to the midline on the image-left side, just beneath the skin and posterior to the paraspinal muscles at the lumbar level.",
+   "multiplicity": "single",
+   "shape": "solid",
+   "size_mm": 60.0,
+   "confounders": "Adjacent paraspinal muscles are similarly dark but have a striated fascicular architecture and lie deep to the fascia. Subcutaneous fat is bright, and the thin skin line and fluid or seroma would have a different signal. The lesion is distinguished by its rounded lobulated contour within the subcutaneous fat, displacing the fat plane."
+  }
+ },
+ "targets": {
+  "soft tissue lesion": {
+   "fine_slices": 17,
+   "fine_boxes": 6,
+   "found": true,
+   "extent": [
+    9.5,
+    16.5
+   ],
+   "parts": 1,
+   "snap": {
+    "band_mm": 2.93,
+    "separability": 0.983,
+    "applied": true
+   },
+   "voxels": 14547,
+   "n_keyframes": 12,
+   "dice": 0.7649,
+   "hd95_mm": 33.07
+  }
+ },
+ "measurements": [
+  {
+   "target": "soft tissue lesion",
+   "found": true,
+   "voxels": 14547,
+   "volume_ml": 81.177,
+   "parts": 1,
+   "largest_part_ml": 81.177,
+   "extent_left_right_mm": 89.3,
+   "extent_front_back_mm": 40.2,
+   "extent_head_foot_mm": 77.0,
+   "longest_axial_diameter_mm": 90.2,
+   "centroid_lps_mm": [
+    106.3,
+    101.5,
+    79.6
+   ],
+   "axial_slices": [
+    7,
+    17
+   ],
+   "intensity_unit": "signal (arbitrary units)",
+   "intensity_mean": 342.49,
+   "intensity_std": 182.62,
+   "intensity_min": 110.0,
+   "intensity_max": 1002.0,
+   "dice": 0.7649,
+   "hd95_mm": 33.07
+  }
+ ]
+}

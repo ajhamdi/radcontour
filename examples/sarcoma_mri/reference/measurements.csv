@@ -1,0 +1,2 @@
+target,found,voxels,volume_ml,parts,largest_part_ml,extent_left_right_mm,extent_front_back_mm,extent_head_foot_mm,longest_axial_diameter_mm,centroid_lps_mm,axial_slices,intensity_unit,intensity_mean,intensity_std,intensity_min,intensity_max,dice,hd95_mm
+soft tissue lesion,True,14547,81.177,1,81.177,89.3,40.2,77.0,90.2,106.3 101.5 79.6,7 17,signal (arbitrary units),342.49,182.62,110.0,1002.0,0.7649,33.07

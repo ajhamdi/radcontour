@@ -1,0 +1,33 @@
+name: Wrong segmentation
+description: The run finished but a mask is wrong (these help improve the prompts)
+labels: [quality]
+body:
+  - type: markdown
+    attributes:
+      value: "Never upload patient data. Attach figures only if the scan is public or you are allowed to share it."
+  - type: input
+    id: target
+    attributes:
+      label: Prompt, modality and sequence
+      placeholder: '"left adrenal gland", CT with contrast'
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and options
+      placeholder: claude-sonnet-5-5, --preset paper
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      placeholder: wrong structure / leaks into a neighbour / misses the lower part / nothing found
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Figures and result.json
+      description: planes.png and keyframes_<target>.png (if shareable), and result.json (no images in it)

@@ -1,0 +1,14 @@
+{
+ "image": "image.nii.gz",
+ "modality": "CT",
+ "targets": [
+  {
+   "prompt": "lung",
+   "gt": "gt_lung.nii.gz"
+  },
+  {
+   "prompt": "trachea",
+   "gt": "gt_trachea.nii.gz"
+  }
+ ]
+}

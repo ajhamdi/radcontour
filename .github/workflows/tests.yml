@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev,dicom]"
+      - name: Offline tests (no API key, no network)
+        run: python -m pytest -q
+      - name: Replay the bundled examples (no API key)
+        run: |
+          radcontour --version
+          radcontour example sarcoma_mri --offline --export measurements -o /tmp/sarcoma
+          radcontour example chest_ct --offline --export measurements -o /tmp/chest
