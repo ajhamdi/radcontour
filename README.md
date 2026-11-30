@@ -11,59 +11,47 @@ King Abdullah University of Science and Technology (KAUST)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#installation)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-<img src="assets/teaser.jpg" width="92%">
+<img src="assets/spleen_assembly.gif" width="60%">
 
-**Segment any structure you can name in a CT, MRI or PET volume, with a general-purpose multimodal LLM.**
+**Segment any structure you can name in a CT, MRI or PET volume, with a frozen multimodal LLM.**
 
 </div>
 
-RadContour turns a frozen, general-purpose multimodal large language model (MLLM) into a text-prompted 3D segmenter.
-There is **no training, no segmentation network and no labeled volume** anywhere: the MLLM only sees rendered 2D views
-of the scan and answers with boxes and closed outlines as JSON. Deterministic geometry turns those outlines into a 3D
-mask. The process resembles how a radiologist contours: scroll through the volume, check other views, and draw the
-boundary slice by slice.
+The MLLM sees rendered slices and draws outlines on a few of them; geometry turns the outlines into a 3D mask. No
+training, no segmentation network. Reads DICOM, NIfTI, MHA and NRRD; writes NIfTI, DICOM-SEG, 3D Slicer segments,
+STL / GLB surfaces and a one-file 3D viewer. Works with Claude, Gemini, GPT, OpenRouter or a model on your own GPU.
 
-- **Free text, any target.** Organs, vessels, bones, tumors and lesions, in CT, MRI or PET, named in plain words
-  ("left kidney", "fdg-avid breast cancer", "soft tissue lesion"). Unusual or vaguely worded concepts work because the
-  model that reads the prompt is the one that draws the mask.
-- **Works on real clinical data.** Reads DICOM folders and zips directly (series picked automatically or by you),
-  plus NIfTI, MHA and NRRD. Writes NIfTI, DICOM-SEG, a 3D Slicer segmentation, STL / GLB surfaces, measurements, and
-  a one-file HTML viewer with linked slice views and a 3D view.
-- **Any model, cloud or local.** Claude, Gemini, GPT, anything on OpenRouter, or an open-weight vision model on your
-  own GPU through vLLM / Ollama / LM Studio, so the scan never leaves your network. Better models give better masks
-  with no retraining.
-- **Inspectable and reproducible.** Every model call and reply is stored as JSON; a finished run replays exactly with
-  no key and no network, and an interrupted run resumes where it stopped.
-
-> **Research software, not a medical device.** RadContour is not cleared or validated for diagnosis or treatment.
-> Rendered slices of your scan are sent to the model provider you choose; see [Privacy](#privacy-and-intended-use).
+> Research software, not a medical device. See [Privacy](#privacy-and-intended-use) before using patient scans.
 
 ## News
 
-- **[Nov 2026]** Code released: Python package, command line, DICOM in / DICOM-SEG out, 3D viewer, web demo, MCP
-  server for AI agents. Project page: [abdullahamdi.com/radcontour](https://abdullahamdi.com/radcontour).
-
-## Who is it for?
-
-| you are | start with |
-|---|---|
-| a clinician or medical imaging scientist with scans to analyze | the [web demo](#web-demo) or the [command line](#your-own-scans), then the [step-by-step guide](docs/clinical_guide.md) |
-| a computer vision / ML researcher | the [Python API](#python-api), [EVALUATION.md](EVALUATION.md) (scoring, replay, configuration) and the [default configuration](EVALUATION.md#default-configuration) |
-| a developer building with AI agents | the [MCP server](#use-it-from-ai-agents) |
-| running models on your own hardware | [docs/local_models.md](docs/local_models.md) |
+- **[Nov 2026]** Code released. Project page: [abdullahamdi.com/radcontour](https://abdullahamdi.com/radcontour).
 
 ## Examples
 
-<img src="assets/gallery.jpg" width="100%">
+Ground truth (left) and RadContour with Claude Sonnet 5.5 (right), from text prompts alone.
 
-Text prompt on the left; one axial slice of the 3D result per row, with the Dice of that volume (from the paper's
-runs). The 3D views: keyframe outlines assembling into a spleen, and the eight cardiac structures of a heart MRI.
+**Abdomen CT**: 13 organs ("spleen", "liver", "left kidney", "pancreas", "aorta", ...), mean Dice 74.2
 
-<p align="center">
-<img src="assets/spleen_assembly.gif" width="48%"> <img src="assets/turntable_heart.gif" width="40%">
-</p>
+<img src="assets/turntable_btcv.gif" width="100%">
 
-More cases, slice-by-slice comparisons and interactive 3D scenes are on the [website](https://abdullahamdi.com/radcontour).
+**Heart MRI**: "left ventricle", "right atrium", "aorta", "pulmonary artery", ... (8 structures), mean Dice 75.8
+
+<img src="assets/turntable_hvsmr.gif" width="100%">
+
+**Pelvis CT**: "sacrum", "left hipbone", "right hipbone", mean Dice 93.9
+
+<img src="assets/turntable_pengwin.gif" width="100%">
+
+**Chest CT**: "lung" (Dice 97.9), "trachea" (Dice 76.2)
+
+<img src="assets/turntable_lungs.gif" width="100%">
+
+**Thigh MRI (T2)**: "soft tissue lesion", Dice 93.2
+
+<img src="assets/turntable_sarcoma.gif" width="100%">
+
+More cases and interactive 3D scenes are on the [website](https://abdullahamdi.com/radcontour).
 
 ## Results at a glance
 
@@ -77,12 +65,8 @@ the trained models (VoxTell: run by us with its released checkpoint; SAT: publis
 | bladder cancer, prompt "carcinoma" (MRI) | **43.0** | 41.8 | 30.8 | 23.3 | 9.6 |
 | 5 anatomy benchmarks (heart, lungs, liver vessels, pelvis, pediatric organs) | | 66.5 | 62.6 | **74.0** | 66.8 |
 
-On average over the nine tumor and lesion benchmarks, RadContour with the strongest backbone is level with the best
-trained model, and it is far ahead where the concept is unusual for a trained model (sarcoma, "carcinoma" for
-bladder cancer). Trained models remain better on small lesions (brain metastases, MS lesions), small and thin organs,
-and on standard benchmarks they were built for (BTCV / AMOS / BraTS: 76.7 / 69.9 / 73.9 with Sonnet 5.5 vs. 84 to 89
-for trained models). Use RadContour when the target is unusual, the modality or protocol is new to you, or no trained
-model exists for it; use a trained segmenter for a well-covered target at high throughput.
+RadContour is strongest where a concept is unusual for trained models; trained segmenters remain better on small
+lesions, thin organs and the standard benchmarks they were built for.
 
 ## Installation
 
@@ -165,7 +149,7 @@ One target per prompt, in the words a radiologist would use: `"left kidney"`, `"
 T1 post-contrast) helps the model read intensities. The model writes a plan for each prompt first (window,
 appearance, location, look-alikes); it is in `result.json` and is the first thing to check when a result is off.
 
-## Outputs
+## Visualizing Outputs
 
 <img src="assets/viewer.jpg" width="100%">
 
@@ -306,15 +290,6 @@ python -m pytest          # offline: a scripted stand-in model, synthetic CT and
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the layout of the code and how to add a provider or an export.
-
-## Limitations
-
-- Small lesions (brain metastases, MS lesions) and thin or small organs are the weakest cases; trained segmenters are
-  better there.
-- Recognition, not outlining, is the main source of error: when the model picks the wrong structure, the outline is
-  good but in the wrong place. Stronger backbones recognize better.
-- Single-channel volumes: one CT, one MR sequence, or one PET per run (pick the series or file).
-- Each volume costs model calls (minutes and cents to dollars); see [the model table](#models-and-api-keys).
 
 ## Citation
 
