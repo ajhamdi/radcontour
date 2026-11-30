@@ -2,6 +2,7 @@
 
 Project page of **RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?**
 Abdullah Hamdi and Carlos Hinojosa, KAUST.
+Paper: [arXiv:2611.36109](https://arxiv.org/abs/2611.36109) · Code: [github.com/ajhamdi/radcontour](https://github.com/ajhamdi/radcontour)
 
 RadContour turns a frozen, general-purpose multimodal LLM into a text-prompted 3D segmenter of CT, MRI and PET
 volumes. The MLLM plans the target from free text, localizes it in 3D from coarse to fine, and traces closed outlines
