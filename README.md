@@ -6,6 +6,7 @@
 
 King Abdullah University of Science and Technology (KAUST)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.36109-b31b1b.svg)](https://arxiv.org/abs/2611.36109)
 [![Website](https://img.shields.io/badge/website-radcontour-2ea44f.svg)](https://abdullahamdi.com/radcontour)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ajhamdi/radcontour/blob/main/notebooks/quickstart.ipynb)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#installation)
@@ -25,7 +26,8 @@ STL / GLB surfaces and a one-file 3D viewer. Works with Claude, Gemini, GPT, Ope
 
 ## News
 
-- **[Nov 2026]** Code released. Project page: [abdullahamdi.com/radcontour](https://abdullahamdi.com/radcontour).
+- **[Nov 2026]** Code released. Paper: [arXiv:2611.36109](https://arxiv.org/abs/2611.36109). Project page:
+  [abdullahamdi.com/radcontour](https://abdullahamdi.com/radcontour).
 
 ## Examples
 
@@ -295,11 +297,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the layout of the code and how to add
 ## Citation
 
 ```bibtex
-@misc{hamdi2026radcontour,
-  title  = {RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?},
-  author = {Hamdi, Abdullah and Hinojosa, Carlos},
-  year   = {2026},
-  url    = {https://abdullahamdi.com/radcontour}
+@misc{hamdi2026radcontourfrozenmultimodalllms,
+      title={RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?}, 
+      author={Abdullah Hamdi and Carlos Hinojosa},
+      year={2026},
+      eprint={2611.36109},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2611.36109}, 
 }
 ```
 

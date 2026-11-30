@@ -13,4 +13,19 @@ url: "https://abdullahamdi.com/radcontour"
 license: MIT
 version: 1.0.0
 date-released: 2026-11-30
+identifiers:
+  - type: url
+    value: "https://arxiv.org/abs/2611.36109"
+    description: "arXiv paper"
 keywords: [medical image segmentation, 3D segmentation, multimodal LLM, zero-shot, CT, MRI, PET]
+preferred-citation:
+  type: article
+  title: "RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?"
+  authors:
+    - family-names: Hamdi
+      given-names: Abdullah
+    - family-names: Hinojosa
+      given-names: Carlos
+  year: 2026
+  journal: "arXiv preprint arXiv:2611.36109"
+  url: "https://arxiv.org/abs/2611.36109"

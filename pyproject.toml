@@ -44,6 +44,7 @@ radcontour = "radcontour.cli:main"
 [project.urls]
 Homepage = "https://abdullahamdi.com/radcontour"
 Repository = "https://github.com/ajhamdi/radcontour"
+Paper = "https://arxiv.org/abs/2611.36109"
 Issues = "https://github.com/ajhamdi/radcontour/issues"
 
 [tool.hatch.build.targets.wheel]
