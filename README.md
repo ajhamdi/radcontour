@@ -7,14 +7,9 @@
 King Abdullah University of Science and Technology (KAUST)
 
 [![Website](https://img.shields.io/badge/website-radcontour-2ea44f.svg)](https://abdullahamdi.com/radcontour)
-[![tests](https://github.com/ajhamdi/radcontour/actions/workflows/tests.yml/badge.svg)](https://github.com/ajhamdi/radcontour/actions/workflows/tests.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ajhamdi/radcontour/blob/main/notebooks/quickstart.ipynb)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#installation)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-<br>
-[![Input](https://img.shields.io/badge/input-DICOM%20%7C%20NIfTI%20%7C%20MHA%20%7C%20NRRD-0a7bbb.svg)](#your-own-scans)
-[![Output](https://img.shields.io/badge/output-NIfTI%20%7C%20DICOM--SEG%20%7C%20Slicer%20%7C%20STL%20%7C%20GLB-0a7bbb.svg)](#outputs)
-[![Models](https://img.shields.io/badge/models-Claude%20%7C%20Gemini%20%7C%20GPT%20%7C%20OpenRouter%20%7C%20local-6f42c1.svg)](#models-and-api-keys)
 
 <img src="assets/teaser.jpg" width="92%">
 
@@ -53,7 +48,7 @@ boundary slice by slice.
 | you are | start with |
 |---|---|
 | a clinician or medical imaging scientist with scans to analyze | the [web demo](#web-demo) or the [command line](#your-own-scans), then the [step-by-step guide](docs/clinical_guide.md) |
-| a computer vision / ML researcher | the [Python API](#python-api), [EVALUATION.md](EVALUATION.md) (scoring, replay, configuration) and the [pipeline](#how-it-works) |
+| a computer vision / ML researcher | the [Python API](#python-api), [EVALUATION.md](EVALUATION.md) (scoring, replay, configuration) and the [default configuration](EVALUATION.md#default-configuration) |
 | a developer building with AI agents | the [MCP server](#use-it-from-ai-agents) |
 | running models on your own hardware | [docs/local_models.md](docs/local_models.md) |
 
@@ -267,27 +262,6 @@ A call carries up to 50 images (coarse localization), so the server must accept 
 to split the work into smaller calls. Accuracy follows the model: the open-weight models we tested are well below the
 best cloud models (table above), so check results carefully. Details, Ollama / LM Studio recipes and troubleshooting:
 [docs/local_models.md](docs/local_models.md).
-
-## How it works
-
-<img src="assets/pipeline.jpg" width="100%">
-
-```
-1 plan       text prompt + three overview views  ->  per target: display window, appearance, location,
-             look-alikes, one or several parts, shape (solid / shell / tube / tree), typical size      1 call
-2 localize   coarse: sparse axial views + one coronal + one sagittal view  ->  boxes  ->  z extent
-             fine: dense axial slices over that extent  ->  one box per slice (tracks for parts)     2 to 4 calls
-3 contour    keyframes over the extent (+ a probe beyond each end); each shown as the FULL slice with
-             the crop outlined + a zoomed CROP  ->  closed loops of boundary points, or "absent"
-             (<= 8 keyframes per call; the extent grows while an end keyframe is present)
-4 assemble   loops -> closed splines -> keyframe masks -> signed distance maps -> blending between
-             keyframes -> 3D mask -> intensity snapping at the boundary                                  no call
-```
-
-The model only ever writes coordinates as JSON, in the pixels of the image it was shown. Everything else is
-deterministic code: rendering, coordinate mapping, keyframe selection, spline rasterization, 3D assembly and
-snapping. The settings of the paper's results are the defaults (`radcontour.Config`); the full table is in
-[EVALUATION.md](EVALUATION.md#default-configuration).
 
 ## Web demo
 
