@@ -12,9 +12,9 @@ King Abdullah University of Science and Technology (KAUST)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#installation)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-<img src="assets/spleen_assembly.gif" width="60%">
-
 **Segment any structure you can name in a CT, MRI or PET volume, with a frozen multimodal LLM.**
+
+<img src="assets/spleen_assembly.gif" width="60%">
 
 </div>
 
