@@ -29,7 +29,8 @@ STL / GLB surfaces and a one-file 3D viewer. Works with Claude, Gemini, GPT, Ope
 
 ## Examples
 
-Ground truth (left) and RadContour with Claude Sonnet 5.5 (right), from text prompts alone.
+The input scan scrolling through its axial slices (left), the ground truth (middle) and RadContour with Claude Sonnet
+5.5 (right), from text prompts alone.
 
 **Abdomen CT**: 13 organs ("spleen", "liver", "left kidney", "pancreas", "aorta", ...), mean Dice 74.2
 
